@@ -1,8 +1,8 @@
-using namespace Exam.Models;
+namespace Exam.Models;
 
 public class Student 
 {
-    public int Id {get; private set;}
-    public string Name {get; private set;}
+    public int Id {get; set;}
+    public string Name {get; set;} = string.Empty;
     public int Age {get; set;}
 }

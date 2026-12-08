@@ -1,45 +1,72 @@
 using Exam.Interfaces;
+using Exam.Models;
+using Exam.Data;
+using System.Security.Cryptography;
 
 namespace Exam.Services;
 
-public class StudentService : IStudentService 
+public class StudentService : IStudentService
 {
-    private readonly List<User> _users = new() 
-
-    Student st1 = new Student 
+    public void AddStudent(Student student)
     {
-        Id = 1, 
-        Name = "Aziz", 
-        Age = 20
-    };
-
-    Student st2 = new Student 
-    {
-        Id = 1, 
-        Name = "Aziz", 
-        Age = 20
-    };
-
-    Student st3 = new Student 
-    {
-        Id = 1, 
-        Name = "Aziz", 
-        Age = 20
-    };
-    
-    _users.Add(st1);
-    _users.Add(st2);
-    _users.Add(st3);
-
-    public Student [] GetAllUsers ()
-    {
-        Student [] result = new Student[_users.Count]
-
-        for (int i = 0; i < _users.Count; i++)
+        if (student == null)
         {
-            result [i] = Copy(_users[i])
+            Console.WriteLine("Xato: student null bulish mm emas!!!");
+            return;
         }
-        
-        return result;
+
+        if (string.IsNullOrWhiteSpace(student.Name))
+        {
+            Console.WriteLine("Xato: Name bush bulmasligi kerak!");
+        }
+        if (student.Age <= 0 || student.Age > 150)
+        {
+            Console.WriteLine("Xato: Age 1 dan 150gacha bulishi kerak!!!");
+        }
+
+        student.Id = MockData.Students.Count + 1;
+        MockData.Students.Add(student);
+        Console.WriteLine($"{student.Name} nomli student ruyxatga qushildi!");
+    }
+
+    public bool DeleteStudent(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+
+    public Student? GetStudentById(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool UpdateStudent(int id, Student updated)
+    {
+        throw new NotImplementedException();
+    }
+
+    List<Student> IStudentService.GetAllStudents()
+    {
+        return MockData.Students;
+    }
+
+    public void PrintUser()
+    {
+        if (MockData.Students.Count == 0)
+        {
+            Console.WriteLine("Ro'yxat bo'sh");
+            return;
+        }
+
+        foreach (var st in MockData.Students)
+        {
+            Console.WriteLine(
+            $"""
+            Id : {st.Id},
+            Name : {st.Name},
+            Age : {st.Age}
+            """
+            );
+        }
     }
 }
