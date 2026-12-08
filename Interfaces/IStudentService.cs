@@ -5,9 +5,9 @@ namespace Exam.Interfaces;
 public interface IStudentService
 {
     void AddStudent(Student student);
+    void AddMany(List<Student> students);
     List<Student> GetAllStudents();
     Student? GetStudentById(int id);
-    bool UpdateStudent(int id, Student updated);
-    bool DeleteStudent(int id);
-    void PrintUser();
+    void PrintStudents();
+    void PrintStudent(Student student);
 }

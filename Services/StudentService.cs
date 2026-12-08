@@ -29,20 +29,28 @@ public class StudentService : IStudentService
         Console.WriteLine($"{student.Name} nomli student ruyxatga qushildi!");
     }
 
-    public bool DeleteStudent(int id)
+    public void AddMany(List<Student> students)
     {
-        throw new NotImplementedException();
-    }
+        if(students == null || students.Count == 0)
+        {
+            Console.WriteLine("Xato: ruyxat buw bulmasligi kerak!");
+            return;
+        }
 
+        int addedCount = 0;
+
+        foreach(var student in students)
+        {   
+            AddStudent(student);
+            addedCount++;
+        }
+
+        Console.WriteLine($"{addedCount} ta student quswildi!");
+    }
 
     public Student? GetStudentById(int id)
     {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateStudent(int id, Student updated)
-    {
-        throw new NotImplementedException();
+        return MockData.Students.FirstOrDefault(p => p.Id == id);
     }
 
     List<Student> IStudentService.GetAllStudents()
@@ -50,7 +58,7 @@ public class StudentService : IStudentService
         return MockData.Students;
     }
 
-    public void PrintUser()
+    public void PrintStudents()
     {
         if (MockData.Students.Count == 0)
         {
@@ -60,13 +68,18 @@ public class StudentService : IStudentService
 
         foreach (var st in MockData.Students)
         {
-            Console.WriteLine(
-            $"""
-            Id : {st.Id},
-            Name : {st.Name},
-            Age : {st.Age}
-            """
-            );
+            Console.WriteLine($"Id : {st.Id}, Name : {st.Name}, Age : {st.Age}");
         }
+    }
+
+    public void PrintStudent(Student student)
+    {
+        if(student == null)
+        {
+            Console.WriteLine("Xato: Student null");
+            return;
+        }
+
+        Console.WriteLine(student);
     }
 }
